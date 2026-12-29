@@ -295,3 +295,27 @@ code {
   }
 }
 .panier li button { margin-left: 6px; }
+.page {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.page > section {
+  flex: 1;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.panier {
+  width: 300px;
+  flex-shrink: 0;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+}

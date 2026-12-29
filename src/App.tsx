@@ -24,8 +24,14 @@ function App() {
   return (
     <>
       <Entete nombreArticles={nombreArticles} />
-      <Catalogue produits={CATALOGUE} onAjouter={ajouter} />
-      <PanneauPanier lignes={panier} />
+      <main className="page">
+        <section>
+          <Catalogue produits={CATALOGUE} onAjouter={ajouter} />
+        </section>
+        <aside className="panier">
+          <PanneauPanier lignes={panier} />
+        </aside>
+      </main>
     </>
   );
 }
