@@ -64,3 +64,6 @@ export function resumeCommande(panier: LignePanier[], code: string): Resume {
   const total = apresRemise + livraison;
   return { sousTotal, remise, livraison, total };
 }
+export function nombreArticles(panier: LignePanier[]): number {
+  return panier.reduce((total, l) => total + l.quantite, 0);
+}

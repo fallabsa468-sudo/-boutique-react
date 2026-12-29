@@ -4,26 +4,18 @@ import { Entete } from "./components/Entete";
 import type { Produit, LignePanier } from "./types.ts";
 import { CATALOGUE } from "./catalogue.ts";
 import { Catalogue } from "./components/Catalogue";
+import { ajouterAuPanier, nombreArticles } from "./panier.ts";
 
 function App() {
   const [panier, setPanier] = useState<LignePanier[]>([]);
 
-  function ajouter(produit: Produit) {
-    const existe = panier.find((l) => l.produit.id === produit.id);
-    if (existe) {
-      setPanier(panier.map((l) =>
-        l.produit.id === produit.id ? { ...l, quantite: l.quantite + 1 } : l
-      ));
-    } else {
-      setPanier([...panier, { produit, quantite: 1 }]);
-    }
+  function ajouter(produit: Produit): void {
+    setPanier(ajouterAuPanier(panier, produit));
   }
-
-  const nombreArticles = panier.reduce((total, l) => total + l.quantite, 0);
 
   return (
     <>
-      <Entete nombreArticles={nombreArticles} />
+      <Entete nombreArticles={nombreArticles(panier)} />
       <main className="page">
         <section>
           <Catalogue produits={CATALOGUE} onAjouter={ajouter} />
