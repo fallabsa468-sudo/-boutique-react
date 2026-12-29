@@ -4,6 +4,7 @@ import { Entete } from "./components/Entete";
 import type { Produit, LignePanier } from "./types.ts";
 import { CATALOGUE } from "./catalogue.ts";
 import { Catalogue } from "./components/Catalogue";
+import { BarreFiltres } from "./components/BarreFiltres";
 import { ajouterAuPanier, nombreArticles, retirerDuPanier } from "./panier.ts";
 
 function App() {
@@ -31,24 +32,12 @@ function App() {
       <Entete nombreArticles={nombreArticles(panier)} />
       <main className="page">
         <section>
-          <div className="filtres">
-            <input
-              type="search"
-              placeholder="Rechercher un produit"
-              value={recherche}
-              onChange={(evenement) => setRecherche(evenement.target.value)}
-            />
-            <select
-              value={categorie}
-              onChange={(evenement) => setCategorie(evenement.target.value)}
-            >
-              <option value="toutes">Toutes</option>
-              <option value="Vêtements">Vêtements</option>
-              <option value="Chaussures">Chaussures</option>
-              <option value="Accessoires">Accessoires</option>
-              <option value="Maison">Maison</option>
-            </select>
-          </div>
+          <BarreFiltres
+            recherche={recherche}
+            categorie={categorie}
+            onRechercheChange={setRecherche}
+            onCategorieChange={setCategorie}
+          />
           {produitsAffiches.length === 0 ? (
             <p>Aucun produit ne correspond à votre recherche.</p>
           ) : (
